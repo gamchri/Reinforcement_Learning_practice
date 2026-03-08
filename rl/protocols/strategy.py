@@ -6,19 +6,22 @@ from rl.types import S, A, R
 
 # ---------- Env  Strategy Protocol ----------
 
-class Transition(Protocol[S, A, R]):
-    def __call__(self, state : S, action : A) -> tuple[S, R, bool]: ...
+class Reward(Protocol):
+    def __call__(self, state : S, next_state : S, action : A) -> R: ...
 
-class Initial_state(Protocol[S]):
+class Transition(Protocol):
+    def __call__(self, state : S, action : A) -> S: ...
+
+class InitialState(Protocol):
     def __call__(self) -> S:...
 
 
 # ---------- Agent Strategy Protocol ----------
 
-class Policy(Protocol[S, A]):
+class Policy(Protocol):
     def __call__(self, state: S) -> A: ...
 
-class Update(Protocol[S, A, R]):
+class Update(Protocol):
     def __call__(
         self,
         state: S,
